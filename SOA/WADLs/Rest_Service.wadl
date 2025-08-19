@@ -1,0 +1,39 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<application xmlns:soa="http://www.oracle.com/soa/rest" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://wadl.dev.java.net/2009/02">
+   <doc title="Rest_Service">RestService</doc>
+   <grammars>
+      <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:include schemaLocation="../Schemas/get.xsd"/>
+        </xsd:schema>
+   </grammars>
+   <resources>
+      <resource path="/xd">
+         <method name="GET" soa:wsdlOperation="GET">
+            <ns0:request soa:paramElement="Products" xmlns="" xmlns:ns0="http://wadl.dev.java.net/2009/02">
+               <param name="id" style="query" soa:expression="$msg.request/Product/id" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="name" style="query" soa:expression="$msg.request/Product/name" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="nil" style="query" soa:expression="$msg.request/Product/data/@xsi:nil" type="xsd:boolean" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="color" style="query" soa:expression="$msg.request/Product/data/color" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="Color" style="query" soa:expression="$msg.request/Product/data/Color" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="price" style="query" soa:expression="$msg.request/Product/data/price" type="xsd:decimal" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="Price" style="query" soa:expression="$msg.request/Product/data/Price" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="capacity" style="query" soa:expression="$msg.request/Product/data/capacity" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="capacity_GB" style="query" soa:expression="$msg.request/Product/data/capacity_GB" type="xsd:integer" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="generation" style="query" soa:expression="$msg.request/Product/data/generation" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="Generation" style="query" soa:expression="$msg.request/Product/data/Generation" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="CPU_model" style="query" soa:expression="$msg.request/Product/data/CPU_model" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="Hard_disk_size" style="query" soa:expression="$msg.request/Product/data/Hard_disk_size" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="Strap_Colour" style="query" soa:expression="$msg.request/Product/data/Strap_Colour" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="Case_Size" style="query" soa:expression="$msg.request/Product/data/Case_Size" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="Description" style="query" soa:expression="$msg.request/Product/data/Description" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="Capacity" style="query" soa:expression="$msg.request/Product/data/Capacity" type="xsd:string" xmlns="http://wadl.dev.java.net/2009/02"/>
+               <param name="Screen_size" style="query" soa:expression="$msg.request/Product/data/Screen_size" type="xsd:decimal" xmlns="http://wadl.dev.java.net/2009/02"/>
+            </ns0:request>
+            <response status="200">
+               <ns0:representation mediaType="application/xml" element="Products" xmlns="" xmlns:ns0="http://wadl.dev.java.net/2009/02"/>
+               <ns0:representation mediaType="application/json" element="Products" xmlns="" xmlns:ns0="http://wadl.dev.java.net/2009/02"/>
+            </response>
+         </method>
+      </resource>
+   </resources>
+</application>

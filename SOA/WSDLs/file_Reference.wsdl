@@ -1,0 +1,28 @@
+<wsdl:definitions
+     name="file_Reference"
+     targetNamespace="http://xmlns.oracle.com/pcbpel/adapter/file/Task%27s/Rest_Service/file_Reference"
+     xmlns:tns="http://xmlns.oracle.com/pcbpel/adapter/file/Task%27s/Rest_Service/file_Reference"
+     xmlns:jca="http://xmlns.oracle.com/pcbpel/wsdl/jca/"
+     xmlns:plt="http://schemas.xmlsoap.org/ws/2003/05/partner-link/"
+     xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    >
+  <plt:partnerLinkType name="Write_plt" >
+    <plt:role name="Write_role" >
+      <plt:portType name="tns:Write_ptt" />
+    </plt:role>
+  </plt:partnerLinkType>
+    <wsdl:types>
+      <schema targetNamespace="http://xmlns.oracle.com/pcbpel/adapter/file/Task%27s/Rest_Service/file_Reference"
+              xmlns="http://www.w3.org/2001/XMLSchema" >
+        <include schemaLocation="../Schemas/get.xsd" />
+      </schema>
+    </wsdl:types>
+    <wsdl:message name="Write_msg">
+        <wsdl:part name="body" element="Products"/>
+    </wsdl:message>
+    <wsdl:portType name="Write_ptt">
+        <wsdl:operation name="Write">
+            <wsdl:input message="tns:Write_msg"/>
+        </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

@@ -1,0 +1,29 @@
+<?xml version= '1.0' encoding= 'UTF-8' ?>
+<wsdl:definitions
+     name="Rest_Service"
+     targetNamespace="http://xmlns.oracle.com/Task%27s/Rest_Service/Rest_Service"
+     xmlns:tns="http://xmlns.oracle.com/Task%27s/Rest_Service/Rest_Service"
+     xmlns:plnk="http://docs.oasis-open.org/wsbpel/2.0/plnktype"
+     xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    >
+    <plnk:partnerLinkType name="Rest_Service">
+        <plnk:role name="Rest_ServiceProvider" portType="tns:Rest_Service_ptt"/>
+    </plnk:partnerLinkType>
+    <wsdl:types>
+        <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:include schemaLocation="../Schemas/get.xsd"/>
+        </xsd:schema>
+    </wsdl:types>
+    <wsdl:message name="GET_inputMessage">
+        <wsdl:part name="request" element="Products"/>
+    </wsdl:message>
+    <wsdl:message name="GET_outputMessage">
+        <wsdl:part name="reply" element="Products"/>
+    </wsdl:message>
+    <wsdl:portType name="Rest_Service_ptt">
+        <wsdl:operation name="GET">
+            <wsdl:input message="tns:GET_inputMessage"/>
+            <wsdl:output message="tns:GET_outputMessage"/>
+        </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>
